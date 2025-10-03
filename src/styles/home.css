@@ -103,6 +103,22 @@ body {
   border-radius: 6px;
 }
 
+/* Responsive tweaks */
+@media (max-width: 900px){
+  .intro{padding:20px}
+  .products{padding:28px 12px}
+  .product-card img{height:160px}
+}
+
+@media (max-width:520px){
+  .header{padding:12px}
+  .logo{font-size:20px}
+  .search-bar{width:100%;max-width:280px}
+  .features{flex-direction:column;gap:10px;padding:16px}
+  .product-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .product-card img{height:120px}
+}
+
 .footer {
   background-color: #f8f8f8;
   padding: 30px 20px;

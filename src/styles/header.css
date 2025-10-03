@@ -2,23 +2,36 @@
 .site-header .logo{font-weight:700;color:var(--accent);margin-right:10px}
 .header-left{display:flex;align-items:center;gap:12px}
 .header-center{flex:1;display:flex;justify-content:center}
-.search-bar{width:60%;max-width:560px;padding:8px 12px;border-radius:20px;border:1px solid #e6e6e9}
+.search-bar{width:60%;max-width:560px;padding:10px 14px;border-radius:22px;border:1px solid #e6e6e9}
 .main-nav{display:flex;align-items:center;gap:12px}
-.main-nav a{margin-left:8px;color:var(--muted);font-size:14px}
+.main-nav a{margin-left:8px;color:var(--muted);font-size:14px;padding:8px 6px;border-radius:6px}
+.main-nav .nav-link{display:inline-flex;align-items:center}
+
+/* overlay for small-screen menu */
+.nav-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:35}
+.nav-overlay.visible{display:block}
 
 /* Responsive */
 @media (max-width: 900px){
-	.site-header{flex-wrap:wrap;align-items:stretch}
-	.header-center{order:3;width:100%;padding:8px 0;display:flex;justify-content:center}
-	.search-bar{width:100%;max-width:720px}
-	.main-nav{order:2;width:100%;justify-content:flex-start;overflow:auto;padding:8px 0}
-	.header-left{order:1}
+  .site-header{flex-wrap:wrap;align-items:stretch}
+  .header-center{order:3;width:100%;padding:8px 0;display:flex;justify-content:center}
+  .search-bar{width:100%;max-width:720px}
+  .main-nav{order:2;width:100%;justify-content:flex-start;overflow:auto;padding:8px 0}
+  .header-left{order:1}
+  .site-header.open .main-nav{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:40}
+  .site-header.open .nav-overlay{display:block}
 }
 
 @media (max-width: 520px){
-	.search-bar{width:100%;max-width:100%}
-	.main-nav{font-size:13px;gap:8px}
+  .search-bar{width:100%;max-width:100%}
+  .main-nav{font-size:13px;gap:8px}
+  .site-header{padding:10px 12px}
+  .header-left .logo{font-size:18px}
+  .header-left .location{display:none}
+  .hamburger{display:block}
 }
 
-	.nav-link{color:var(--muted);margin-left:8px}
+.nav-link{color:var(--muted);margin-left:8px}
+
+.hamburger{display:none;border:0;background:transparent;font-size:22px;padding:8px}
 

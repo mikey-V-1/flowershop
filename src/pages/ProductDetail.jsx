@@ -1,15 +1,20 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import products from '../data/products'
 import '../styles/product-detail.css'
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
 
 export default function ProductDetail() {
   const { id } = useParams()
   const product = products.find((p) => p.id === id)
   const [isOpen, setIsOpen] = useState(false)
+  const [index, setIndex] = useState(0)
+  const [selectedCombo, setSelectedCombo] = useState(null)
+
+  function prev() { setIndex((i) => (i - 1 + product.images.length) % product.images.length) }
+  function next() { setIndex((i) => (i + 1) % product.images.length) }
+  function openLightbox() { setIsOpen(true) }
+  function closeLightbox() { setIsOpen(false) }
 
   function openLightbox() { setIsOpen(true) }
   function closeLightbox() { setIsOpen(false) }
@@ -20,15 +25,46 @@ export default function ProductDetail() {
     <motion.div className="product-page" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
       <div className="product-grid">
         <div className="media">
-          <img src={product.img} alt={product.title} onClick={openLightbox} style={{cursor:'zoom-in'}} />
+          <div className="main-media">
+            <button className="media-nav left" onClick={prev} aria-label="previous">‹</button>
+            <img src={product.images[index]} alt={product.title} onClick={openLightbox} style={{cursor:'zoom-in'}} />
+            <button className="media-nav right" onClick={next} aria-label="next">›</button>
+          </div>
+
+          <div className="thumbs">
+            {product.images.map((src, i) => (
+              <img key={src} src={src} alt={`thumb-${i}`} className={i === index ? 'active' : ''} onClick={() => setIndex(i)} />
+            ))}
+          </div>
         </div>
         <div className="info">
           <h1>{product.title}</h1>
           <div className="price">{product.price}</div>
           <p className="desc">{product.description}</p>
           <div className="actions">
-            <button className="btn primary">Buy Now</button>
-            <button className="btn">Add to Cart</button>
+            <div className="combos">
+              {product.combos && product.combos.length > 0 && (
+                <>
+                  <h4>Available Combos</h4>
+                  <div className="combo-list">
+                    {product.combos.map((c) => (
+                      <button key={c.id} className={`combo ${selectedCombo?.id === c.id ? 'selected' : ''}`} onClick={() => setSelectedCombo(c)}>
+                        <img src={c.img} alt={c.title} />
+                        <div>
+                          <div>{c.title}</div>
+                          <div className="price">{c.price}</div>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+
+            <div className="cta">
+              <button className="btn primary">Buy Now</button>
+              <button className="btn">Add to Cart</button>
+            </div>
           </div>
           <Link to="/">← Back to Home</Link>
         </div>
