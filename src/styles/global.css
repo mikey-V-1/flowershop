@@ -1,0 +1,10 @@
+/* global styles */
+:root{
+  --bg:#ffffff;
+  --muted:#6b7280;
+  --accent:#4b5563;
+}
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#111}
+a{color:inherit;text-decoration:none}
